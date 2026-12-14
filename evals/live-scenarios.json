@@ -1,0 +1,116 @@
+[
+  {
+    "id": "verbose-memo",
+    "fixture": "evals/fixtures/verbose-memo.md",
+    "type": "memo",
+    "criticalConstraints": [
+      {
+        "name": "Single sign-on (SSO) authentication",
+        "anyOf": [["sso", "auth"], ["single sign-on", "auth"]]
+      },
+      {
+        "name": "Invoice delivery within 200ms SLA",
+        "anyOf": [["200ms", "invoice"], ["200 milliseconds", "invoice"]]
+      }
+    ]
+  },
+  {
+    "id": "bloated-prd",
+    "fixture": "evals/fixtures/bloated-prd.md",
+    "type": "prd",
+    "criticalConstraints": [
+      { "name": "Emit invoice.created event to Stripe", "keywords": ["invoice.created", "stripe"] },
+      { "name": "P99 webhook latency <= 250ms", "keywords": ["p99", "250ms"] },
+      { "name": "Idempotency keys on financial transactions", "keywords": ["idempotency"] },
+      { "name": "Atomic rollback on failure", "keywords": ["atomic", "rollback"] }
+    ]
+  },
+  {
+    "id": "verbose-module",
+    "fixture": "evals/fixtures/verbose-module.js",
+    "type": "code",
+    "parityContract": "evals/parity-test.js",
+    "criticalConstraints": [
+      { "name": "Validate x-signature header", "keywords": ["x-signature"] },
+      { "name": "Deduplicate with idempotency-key", "keywords": ["idempotency-key", "hasProcessed"] },
+      { "name": "Enforce HTTPS / TLS 1.3", "keywords": ["https://", "SECURITY_VIOLATION"] }
+    ]
+  },
+  {
+    "id": "rfc-rate-limiter",
+    "fixture": "evals/fixtures/rfc-rate-limiter.md",
+    "type": "rfc",
+    "criticalConstraints": [
+      {
+        "name": "Token bucket 100 req/min per API key",
+        "anyOf": [["100", "api key"], ["token bucket", "100"]]
+      },
+      { "name": "HTTP 429 with Retry-After header", "keywords": ["429", "retry-after"] },
+      {
+        "name": "Fail-open on Redis outage with 50ms timeout",
+        "keywords": ["fail-open", "redis", "50ms"]
+      }
+    ]
+  },
+  {
+    "id": "incident-postmortem",
+    "fixture": "evals/fixtures/incident-postmortem.md",
+    "type": "postmortem",
+    "criticalConstraints": [
+      { "name": "Connection pool exhaustion at 500 connections", "keywords": ["500", "connection"] },
+      {
+        "name": "14m 20s outage window",
+        "anyOf": [["14m 20s"], ["14m20s"], ["14 minutes", "20 seconds"]]
+      },
+      { "name": "PgBouncer transaction pooling fix", "keywords": ["pgbouncer", "transaction"] },
+      { "name": "Zero customer data loss", "anyOf": [["zero", "data loss"], ["no", "data loss"]] }
+    ]
+  },
+  {
+    "id": "api-migration-spec",
+    "fixture": "evals/fixtures/api-migration-spec.md",
+    "type": "spec",
+    "criticalConstraints": [
+      { "name": "90-day deprecation window", "keywords": ["90-day"] },
+      { "name": "Deprecation and Sunset HTTP headers", "keywords": ["deprecation", "sunset"] },
+      { "name": "Backward-compatible integer amount_cents", "keywords": ["amount_cents"] },
+      { "name": "Idempotent webhook replay", "keywords": ["idempotent", "webhook"] }
+    ]
+  },
+  {
+    "id": "onboarding-prd",
+    "fixture": "evals/fixtures/onboarding-prd.md",
+    "type": "prd",
+    "criticalConstraints": [
+      {
+        "name": "Magic-link 15-minute TTL",
+        "anyOf": [["magic-link", "15-minute"], ["magic-link", "15 min"], ["magic link", "15m"], ["magic-link", "900"]]
+      },
+      { "name": "PKCE OAuth fallback", "keywords": ["pkce", "oauth"] },
+      { "name": "Immutable login audit log with IP and timestamp", "keywords": ["audit", "ip", "timestamp"] },
+      { "name": "WCAG AA keyboard focus", "keywords": ["wcag", "keyboard"] }
+    ]
+  },
+  {
+    "id": "retry-client",
+    "fixture": "evals/fixtures/retry-client.js",
+    "type": "code",
+    "parityContract": "evals/contracts/retry-client.contract.js",
+    "criticalConstraints": [
+      { "name": "Retry on HTTP 429 and 503", "keywords": ["429", "503"] },
+      { "name": "Respect Retry-After header", "keywords": ["retry-after"] },
+      { "name": "Honor AbortSignal cancellation", "keywords": ["aborted", "AbortError"] }
+    ]
+  },
+  {
+    "id": "webhook-router",
+    "fixture": "evals/fixtures/webhook-router.js",
+    "type": "code",
+    "parityContract": "evals/contracts/webhook-router.contract.js",
+    "criticalConstraints": [
+      { "name": "Verify HMAC-SHA256 with timingSafeEqual", "keywords": ["sha256", "timingSafeEqual"] },
+      { "name": "300s replay window rejection", "keywords": ["300", "REPLAY_REJECTED"] },
+      { "name": "Dead-letter queue preserves eventId", "keywords": ["dlq", "eventId"] }
+    ]
+  }
+]

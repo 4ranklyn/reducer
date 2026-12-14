@@ -8,7 +8,7 @@ on:
 
 jobs:
   test:
-    name: Verify Invariants & Evals
+    name: Verify Adapters, Tests & Smoke Checks
     runs-on: ubuntu-latest
 
     steps:
@@ -23,8 +23,11 @@ jobs:
       - name: 1. Check Adapter Symmetry (sync-adapters --check)
         run: node scripts/sync-adapters.js --check
 
-      - name: 2. Run Debt Scanner Unit Tests
-        run: node --test tests/debt-scan.test.js
+      - name: 2. Run Unit Tests
+        run: node --test tests/debt-scan.test.js tests/parity-test.test.js tests/smoke-check.test.js tests/contracts.test.js tests/live-eval.test.js
 
-      - name: 3. Run Reduction & Invariant Evals
-        run: node evals/run-evals.js
+      - name: 3. Run Deterministic Fixture & Constraint Smoke Check
+        run: node evals/smoke-check.js
+
+      - name: 4. Run Baseline Parity Contract Check
+        run: node evals/parity-test.js

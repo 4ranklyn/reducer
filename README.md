@@ -67,20 +67,29 @@ Reducer operates under three intensity levels, plus an off state. Set the tier v
 
 ---
 
-## Benchmark Results (Evals)
+## Deterministic Checks & Live LLM Evals
 
-Automated evaluation scenarios across verbose memos, bloated PRDs, and enterprise code modules. Tested for Compression Ratio and zero loss of critical load-bearing constraints:
+CI runs fast deterministic checks with zero LLM calls:
 
-| Fixture | Artifact Type | Original Inventory | Reduced Core | Compression Ratio | Constraints Survived |
-|:--------|:--------------|:-------------------|:-------------|:------------------|:---------------------|
-| `evals/fixtures/verbose-memo.md` | Executive Memo | 19 lines (1.6 KB) | 6 lines (208 B) | **86.9%** | 2 / 2 (100%) |
-| `evals/fixtures/bloated-prd.md` | 4-Page PRD | 30 lines (2.0 KB) | 8 lines (291 B) | **85.4%** | 4 / 4 (100%) |
-| `evals/fixtures/verbose-module.js` | 500-Line Code Module | 487 lines (13.9 KB) | 9 lines (590 B) | **95.8%** | 3 / 3 (100%) |
-
-*Run the evals suite locally to populate benchmark telemetry:*
 ```bash
-node evals/run-evals.js
+# Check static fixtures, reference constraints, and verbose-module.js parity
+node evals/smoke-check.js
+
+# Verify behavioral invariants on evals/fixtures/verbose-module.js (or check parity against a candidate module)
+node evals/parity-test.js [candidate-module.js]
 ```
+
+To evaluate `skills/reducer/SKILL.md` on a real model across the 9-artifact corpus (`evals/live-scenarios.json`: 6 messy docs + 3 JS modules with executable parity contracts), run the opt-in direct-API runner (native Node `fetch`, zero external deps):
+
+```bash
+# Gemini (or set GEMINI_API_KEY)
+node evals/run-live-eval.js --live --provider gemini --model gemini-2.5-flash
+
+# OpenAI-compatible (or set OPENAI_API_KEY / OPENAI_BASE_URL)
+node evals/run-live-eval.js --live --provider openai --model gpt-4o-mini --tier full
+```
+
+Each live run writes a binary pass/fail trace JSON (`evals/results/live-<provider>-<model>-<timestamp>.json`) recording model, timestamp, `skills/reducer/SKILL.md` SHA-256, `firstFailure`, and raw outputs for error analysis. No benchmark numbers are published here until backed by a committed live trace artifact.
 
 ---
 
